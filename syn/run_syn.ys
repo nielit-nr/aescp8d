@@ -1,0 +1,19 @@
+read_liberty -lib /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lib/cp8d_core_typ.lib
+
+read_verilog /home/vlsi/OpenLane/designs/prj_1/rtl/aes128_top.v
+
+opt; proc; fsm; opt; memory; opt;
+
+techmap; opt;
+
+dfflibmap -liberty /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lib/cp8d_core_typ.lib
+
+abc -liberty /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lib/cp8d_core_typ.lib
+
+opt; clean;
+
+tee -o area.log stat -liberty /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lib/cp8d_core_typ.lib
+
+
+
+write_verilog /home/vlsi/OpenLane/designs/prj_1/syn/aes128_syn.v

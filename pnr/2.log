@@ -1,0 +1,120 @@
+OpenROAD 0a6d0fd469bc674417036342994520ee2e0a2727 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.tech/openlane/digital_cp8d/lef/tech_cp8d.lef
+[INFO ODB-0223]     Created 6 technology layers
+[INFO ODB-0224]     Created 1 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.tech/openlane/digital_cp8d/lef/tech_cp8d.lef
+[INFO ODB-0222] Reading LEF file: /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/core_cp8d.lef
+[INFO ODB-0225]     Created 65 library cells
+[INFO ODB-0226] Finished LEF file:  /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/core_cp8d.lef
+[INFO ODB-0222] Reading LEF file: /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0225]     Created 22 library cells
+[INFO ODB-0226] Finished LEF file:  /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/pads_cp8d.lef
+[INFO ODB-0222] Reading LEF file: /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+[INFO ODB-0225]     Created 1 library cells
+[INFO ODB-0226] Finished LEF file:  /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
+[INFO RSZ-0058] Using max wire length 66107um.
+[INFO RSZ-0034] Found 111 slew violations.
+[INFO RSZ-0035] Found 152 fanout violations.
+[INFO RSZ-0036] Found 227 capacitance violations.
+[INFO RSZ-0038] Inserted 1124 buffers in 427 nets.
+[INFO RSZ-0039] Resized 89 instances.
+[WARNING DPL-0038] No 1-site fill cells detected.  To remove 1-site gaps use the -disallow_one_site_gaps flag.
+Placement Analysis
+---------------------------------
+total displacement      69274.2 u
+average displacement       24.8 u
+max displacement          184.9 u
+original HPWL          389207.6 u
+legalized HPWL         446836.8 u
+delta HPWL                   15 %
+
+[INFO CTS-0049] Characterization buffer is: BUFF00.
+[INFO CTS-0039] Number of created patterns = 12240.
+[INFO CTS-0084] Compiling LUT.
+Min. len    Max. len    Min. cap    Max. cap    Min. slew   Max. slew
+2           8           1           77          1           12          
+[WARNING CTS-0043] 1632 wires are pure wire and no slew degradation.
+TritonCTS forced slew degradation on these wires.
+[INFO CTS-0046]     Number of wire segments: 12240.
+[INFO CTS-0047]     Number of keys in characterization LUT: 1600.
+[INFO CTS-0048]     Actual min input cap: 12.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 290 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 290.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 126750  dbu (126 um).
+[INFO CTS-0019]  Total number of sinks after clustering: 67.
+[INFO CTS-0024]  Normalized sink region: [(1.18718, 4.2), (14.5641, 18.0198)].
+[INFO CTS-0025]     Width:  13.3769.
+[INFO CTS-0026]     Height: 13.8198.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 34
+    Sub-region size: 13.3769 X 6.9099
+[INFO CTS-0034]     Segment length (rounded): 4.
+    Key: 49 inSlew: 1 inCap: 17 outSlew: 2 load: 1 length: 4 delay: 31
+      location: 0.5 buffer: BUFF00
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 17
+    Sub-region size: 6.6885 X 6.9099
+[INFO CTS-0034]     Segment length (rounded): 4.
+    Key: 49 inSlew: 1 inCap: 17 outSlew: 2 load: 1 length: 4 delay: 31
+      location: 0.5 buffer: BUFF00
+[WARNING CTS-0045] Creating fake entries in the LUT.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 9
+    Sub-region size: 6.6885 X 3.4550
+[INFO CTS-0034]     Segment length (rounded): 1.
+    Key: 12265 inSlew: 1 inCap: 17 outSlew: 2 load: 1 length: 1 delay: 31
+      location: 0.5 buffer: BUFF00
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 67.
+[INFO CTS-0018]     Created 82 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 5.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 5.
+[INFO CTS-0015]     Created 82 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:2, 3:5, 4:31, 5:27, 6:3, 8:3, 9:3, 10:1..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 290
+[INFO CTS-0100]  Leaf buffers 67
+[INFO CTS-0101]  Average sink wire length 3003.16 um
+[INFO CTS-0102]  Path depth 5 - 5
+[WARNING DPL-0038] No 1-site fill cells detected.  To remove 1-site gaps use the -disallow_one_site_gaps flag.
+Placement Analysis
+---------------------------------
+total displacement       6309.6 u
+average displacement        2.2 u
+max displacement           97.2 u
+original HPWL          471125.9 u
+legalized HPWL         475987.1 u
+delta HPWL                    1 %
+
+[INFO RSZ-0033] No hold violations found.
+[WARNING DPL-0038] No 1-site fill cells detected.  To remove 1-site gaps use the -disallow_one_site_gaps flag.
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL          475987.1 u
+legalized HPWL         475987.1 u
+delta HPWL                    0 %
+
+tns 0.00
+wns 0.00
+Clock clk
+Latency      CRPR       Skew
+_24_/C ^
+   8.68
+u_core/_2441_/C ^
+   7.25      0.00       1.42
+

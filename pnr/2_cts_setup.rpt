@@ -1,0 +1,101 @@
+Startpoint: u_core/_2635_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_core/_2628_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   1.08    1.08 ^ clkbuf_0_clk/OUT1 (BUFF00)
+   1.38    2.46 ^ clkbuf_1_1_0_clk/OUT1 (BUFF00)
+   1.40    3.87 ^ clkbuf_2_3_0_clk/OUT1 (BUFF00)
+   2.89    6.76 ^ clkbuf_3_7__f_clk/OUT1 (BUFF00)
+   1.15    7.91 ^ clkbuf_leaf_48_clk/OUT1 (BUFF00)
+   0.00    7.91 ^ u_core/_2635_/C (DFCL11)
+   3.11   11.03 v u_core/_2635_/Q (DFCL11)
+   1.27   12.30 v fanout1069/OUT1 (BUFF00)
+   1.29   13.58 v fanout1064/OUT1 (BUFF00)
+   1.38   14.97 v max_cap1068/OUT1 (BUFF00)
+   1.38   16.35 v max_cap1066/OUT1 (BUFF00)
+   0.86   17.21 ^ u_core/_1187_/OUT1 (INVR00)
+   1.03   18.24 ^ fanout944/OUT1 (BUFF00)
+   1.10   19.34 ^ max_cap946/OUT1 (BUFF00)
+   1.06   20.40 ^ max_cap945/OUT1 (BUFF00)
+   0.60   21.00 v u_core/_1207_/OUT1 (NOR201)
+   0.91   21.90 v fanout838/OUT1 (BUFF00)
+   1.36   23.27 v max_cap839/OUT1 (BUFF00)
+   1.24   24.50 v fanout831/OUT1 (BUFF00)
+   1.14   25.64 v max_cap832/OUT1 (BUFF00)
+   1.24   26.88 v fanout830/OUT1 (BUFF00)
+   1.01   27.89 v fanout826/OUT1 (BUFF00)
+   1.31   29.20 v max_cap828/OUT1 (BUFF00)
+   1.22   30.42 ^ u_core/_1241_/OUT1 (MX2100)
+   1.15   31.57 ^ wire610/OUT1 (BUFF00)
+   1.26   32.83 ^ wire609/OUT1 (BUFF00)
+   2.12   34.95 v u_core/u_sbox/_188_/OUT1 (XNR200)
+   1.36   36.31 v wire436/OUT1 (BUFF00)
+   1.26   37.57 v fanout434/OUT1 (BUFF00)
+   1.37   38.94 v max_cap435/OUT1 (BUFF00)
+   1.74   40.68 ^ u_core/u_sbox/_190_/OUT1 (XNR200)
+   1.16   41.84 v u_core/u_sbox/_194_/OUT1 (MX2100)
+   1.43   43.27 v fanout126/OUT1 (BUFF00)
+   1.42   44.69 v max_cap127/OUT1 (BUFF00)
+   1.95   46.64 v u_core/u_sbox/_236_/OUT1 (XNR200)
+   1.22   47.87 v fanout86/OUT1 (BUFF00)
+   1.14   49.01 v max_cap88/OUT1 (BUFF00)
+   2.26   51.27 ^ u_core/u_sbox/_238_/OUT1 (XOR300)
+   3.24   54.52 v u_core/u_sbox/_241_/OUT1 (XOR300)
+   1.69   56.21 ^ u_core/u_sbox/_249_/OUT1 (XOR200)
+   1.02   57.23 ^ fanout73/OUT1 (BUFF00)
+   1.20   58.43 ^ max_cap74/OUT1 (BUFF00)
+   0.64   59.07 v u_core/u_sbox/_268_/OUT1 (NND200)
+   1.54   60.61 ^ u_core/u_sbox/_289_/OUT1 (AOI400)
+   1.01   61.62 ^ fanout51/OUT1 (BUFF00)
+   1.18   62.80 ^ max_cap53/OUT1 (BUFF00)
+   1.11   63.91 ^ max_cap52/OUT1 (BUFF00)
+   0.98   64.89 ^ u_core/u_sbox/_297_/OUT1 (OR2100)
+   3.34   68.23 v u_core/u_sbox/_299_/OUT1 (XOR300)
+   2.88   71.11 v u_core/u_sbox/_302_/OUT1 (XOR300)
+   1.15   72.26 v fanout39/OUT1 (BUFF00)
+   1.17   73.42 v max_cap41/OUT1 (BUFF00)
+   1.32   74.74 v max_cap40/OUT1 (BUFF00)
+   1.09   75.83 v fanout36/OUT1 (BUFF00)
+   1.35   77.18 v wire38/OUT1 (BUFF00)
+   1.18   78.36 v max_cap37/OUT1 (BUFF00)
+   3.21   81.57 v u_core/u_sbox/_359_/OUT1 (XOR300)
+   2.50   84.08 ^ u_core/u_sbox/_361_/OUT1 (XNR200)
+   0.77   84.85 v u_core/u_sbox/_362_/OUT1 (MX2100)
+   1.32   86.16 v wire13/OUT1 (BUFF00)
+   1.45   87.61 v wire12/OUT1 (BUFF00)
+   2.61   90.22 ^ u_core/_1694_/OUT1 (XOR200)
+   0.78   91.00 v u_core/_2330_/OUT1 (ORND00)
+   0.41   91.41 ^ u_core/_2331_/OUT1 (ADNR00)
+   1.19   92.60 ^ wire2/OUT1 (BUFF00)
+   0.63   93.23 v u_core/_2334_/OUT1 (NOR201)
+   1.08   94.31 v u_core/_2336_/OUT1 (OR2100)
+   0.83   95.14 ^ u_core/_2339_/OUT1 (NND300)
+   0.00   95.14 ^ u_core/_2628_/D (DFFL11)
+          95.14   data arrival time
+
+ 100.00  100.00   clock clk (rise edge)
+   0.00  100.00   clock source latency
+   0.00  100.00 ^ clk (in)
+   1.08  101.08 ^ clkbuf_0_clk/OUT1 (BUFF00)
+   1.30  102.38 ^ clkbuf_1_0_0_clk/OUT1 (BUFF00)
+   1.35  103.73 ^ clkbuf_2_1_0_clk/OUT1 (BUFF00)
+   3.60  107.33 ^ clkbuf_3_3__f_clk/OUT1 (BUFF00)
+   1.78  109.12 ^ clkbuf_leaf_39_clk/OUT1 (BUFF00)
+   0.00  109.12 ^ u_core/_2628_/C (DFFL11)
+  -0.50  108.62   clock uncertainty
+   0.00  108.62   clock reconvergence pessimism
+   0.06  108.67   library setup time
+         108.67   data required time
+---------------------------------------------------------
+         108.67   data required time
+         -95.14   data arrival time
+---------------------------------------------------------
+          13.53   slack (MET)
+
+

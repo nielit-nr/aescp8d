@@ -1,0 +1,23 @@
+# ---------------- Step 3: Routing + Fill ----------------
+set_thread_count [exec nproc]
+source common.tcl
+read_db  2_cts.odb
+read_sdc /home/vlsi/OpenLane/designs/prj_1/aes128.sdc
+set_propagated_clock [all_clocks]
+# LEF CPERSQDIST (0.011 pF/um2) is unrealistic -> explicit values
+# R: 0.04 ohm/sq / 2um = 2e-5 kohm/um ; C: ~0.1 fF/um = 1e-4 pF/um
+set_wire_rc -signal -resistance 2e-5 -capacitance 1e-4
+set_wire_rc -clock  -resistance 2e-5 -capacitance 1e-4
+
+# Only 2 metal layers available
+set_routing_layers -signal metal1-metal2 -clock metal1-metal2
+set_global_routing_layer_adjustment metal1-metal2 0.0
+
+global_route -guide_file diag.guide -congestion_iterations 100 -allow_congestion -verbose
+
+# Fill empty sites (well/implant continuity)
+filler_placement {FILLER1 FILLER2 FILLER3 FILLER4 FILLER5 FILLER6}
+check_placement
+
+detailed_route -output_drc diag_drc.rpt -droute_end_iter 1 -verbose 1
+
