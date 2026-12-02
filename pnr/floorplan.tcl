@@ -6,8 +6,10 @@ link_design aes128_top
 # Timing constraints
 read_sdc /home/vlsi/OpenLane/designs/prj_1/aes128.sdc
 
-# Die must fit the 3mm pad frame core opening (2390 x 2390 um)
-initialize_floorplan -die_area {0 0 2390 2390} -core_area {30 30 2360 2360} -sites CORE
+# Die = the frame3mmx3mm core opening (304.9 .. 2695.1 -> 2390.2 um), so the core edge touches the pad tabs.
+# Core area 60 um in: the power rings sit ~32-57 um from the edge, leaving a free band for the
+# pad-to-ring power straps (pads carry a metal1 VDD bus right at the edge).
+initialize_floorplan -die_area {0 0 2390.2 2390.2} -core_area {60 60 2330.2 2330.2} -sites CORE
 
 # Tracks on the 3.9 um cell grid (site 3.9, row 25.35 = 6.5 x 3.9).
 # LEF default metal1 pitch 3.7 misaligns pins -> DRT-0085 pin-access errors.
@@ -22,7 +24,7 @@ global_connect
 set_voltage_domain -power VDD -ground VSS
 
 define_pdn_grid -name core_grid -voltage_domains CORE
-# Core ring (connect this ring to PVDD01 / PVSS01 in KLayout)
+# Core ring (VDD outer, VSS inner); pad straps come from klayout/script/gen_padroute.py
 add_pdn_ring   -grid core_grid -layers {metal1 metal2} -widths {10 10} -spacings {5 5} -core_offsets {5 5}
 # Standard-cell rails on metal1
 add_pdn_stripe -grid core_grid -layer metal1 -followpins
@@ -33,18 +35,11 @@ add_pdn_connect -grid core_grid -layers {metal1 metal2}
 pdngen
 # ----------------------------------------------------------------
 
-# Pin placement: first rough placement, then constrain pins per side
-# (check sides against pad positions in frame3mmx3mm.gds)
-global_placement -skip_io
-set_io_pin_constraint -pin_names {ld_data ld_key clk rst_n dout[0]} -region left:*
-set_io_pin_constraint -pin_names {din[1] din[2] din[3] din[4] din[5] din[6] din[7]} -region top:*
-set_io_pin_constraint -pin_names {dout[1] dout[2] dout[3] dout[4] dout[5] dout[6] dout[7]} -region bottom:*
-set_io_pin_constraint -pin_names {din[0] done busy start mode} -region right:*
+# Pins: each one on metal2 at the die edge, opposite its pad tab in frame3mmx3mm,
+# plus routing blockages along the edge.  Regenerate with: python3 ../klayout/script/gen_pins.py
+source pin_placement.tcl
 
-# metal1 is HORIZONTAL, metal2 is VERTICAL in tech_cp8d.lef
-place_pins -hor_layers metal1 -ver_layers metal2
-
-global_placement -density 0.26 -routability_driven
+global_placement -density 0.28 -routability_driven
 detailed_placement
 check_placement
 

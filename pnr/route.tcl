@@ -31,3 +31,4 @@ report_wns
 write_def 3_route.def
 write_db  3_route.odb
 write_verilog 3_route.v
+write_verilog -include_pwr_gnd 3_route_pwr.v   ;# for LVS (CDL generation)

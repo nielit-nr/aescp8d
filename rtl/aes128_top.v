@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 // =====================================================================================
-// aes128_top : pad-facing top level of the AES-128 chip (SCL 0.8 um, frame4mmx4mm)
+// aes128_top : pad-facing top level of the AES-128 chip (SCL 0.8 um, frame3mmx3mm)
 //
-// 14 inputs (SPAD00 pads) / 10 outputs (ASPAD00 pads):
+// Pads (frame3mmx3mm): 12 inputs on SPAD00, rst_n + mode + 10 outputs on ASPAD00 (see syn/chip_top.v):
 //   clk, rst_n, din[7:0], ld_data, ld_key, start, mode  ->  dout[7:0], busy, done
 //
 // The host may be asynchronous to clk. ld_data, ld_key and start are strobes: each
