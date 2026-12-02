@@ -1,0 +1,91 @@
+
+14. Printing statistics.
+
+=== aes128_core ===
+
+   Number of wires:               1219
+   Number of wire bits:           2109
+   Number of public wires:          32
+   Number of public wire bits:     651
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1469
+     ADNR00                         43
+     AND200                         13
+     AND300                          3
+     AND400                          2
+     AND500                          1
+     AOI400                        103
+     DC2400                          1
+     DFCL11                         22
+     DFFL11                        256
+     DFPR11                          1
+     INVR00                        157
+     MX2100                        244
+     NND200                        165
+     NND300                         36
+     NND400                          8
+     NND500                          8
+     NOR200                         58
+     NOR300                         12
+     NOR400                          3
+     OAI400                          3
+     OR2100                         35
+     OR3100                          7
+     ORND00                        125
+     XNR200                         48
+     XOR200                         78
+     XOR300                         36
+     aes_sbox                        1
+
+   Area for cell type \aes_sbox is unknown!
+
+   Chip area for module '\aes128_core': 4264.400000
+
+=== aes128_top ===
+
+   Number of wires:                 27
+   Number of wire bits:             50
+   Number of public wires:          16
+   Number of public wire bits:      39
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 15
+     AND200                          3
+     DFCL11                         11
+     aes128_core                     1
+
+   Area for cell type \aes128_core is unknown!
+
+   Chip area for module '\aes128_top': 86.630000
+
+=== aes_sbox ===
+
+   Number of wires:                187
+   Number of wire bits:            208
+   Number of public wires:           4
+   Number of public wire bits:      25
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                191
+     ADNR00                          3
+     AND200                          4
+     AOI400                          2
+     INVR00                          8
+     MX2100                         13
+     NND200                         25
+     NND300                          3
+     NOR200                         31
+     OAI400                          3
+     OR2100                          4
+     OR3100                          2
+     ORND00                          8
+     XNR200                         27
+     XOR200                         24
+     XOR300                         34
+
+   Chip area for module '\aes_sbox': 614.240000
+

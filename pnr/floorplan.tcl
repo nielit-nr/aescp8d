@@ -44,7 +44,7 @@ set_io_pin_constraint -pin_names {din[0] done busy start mode} -region right:*
 # metal1 is HORIZONTAL, metal2 is VERTICAL in tech_cp8d.lef
 place_pins -hor_layers metal1 -ver_layers metal2
 
-global_placement -density 0.3 -routability_driven
+global_placement -density 0.26 -routability_driven
 detailed_placement
 check_placement
 

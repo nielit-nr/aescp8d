@@ -1,5 +1,5 @@
-Startpoint: start (input port clocked by clk)
-Endpoint: _18_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: ld_data (input port clocked by clk)
+Endpoint: _3225_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
 
@@ -8,27 +8,27 @@ Path Type: min
    0.00    0.00   clock clk (rise edge)
    0.00    0.00   clock network delay (propagated)
   10.00   10.00 ^ input external delay
-   0.56   10.56 ^ start (in)
-   0.00   10.56 ^ _18_/D (DFCL11)
-          10.56   data arrival time
+   0.55   10.55 ^ ld_data (in)
+   0.00   10.55 ^ _3225_/D (DFCL11)
+          10.55   data arrival time
 
    0.00    0.00   clock clk (rise edge)
    0.00    0.00   clock source latency
    0.00    0.00 ^ clk (in)
-   1.08    1.08 ^ clkbuf_0_clk/OUT1 (BUFF00)
-   1.38    2.46 ^ clkbuf_1_1_0_clk/OUT1 (BUFF00)
-   1.40    3.87 ^ clkbuf_2_3_0_clk/OUT1 (BUFF00)
-   2.89    6.76 ^ clkbuf_3_7__f_clk/OUT1 (BUFF00)
-   1.22    7.98 ^ clkbuf_leaf_47_clk/OUT1 (BUFF00)
-   0.00    7.98 ^ _18_/C (DFCL11)
-   0.50    8.48   clock uncertainty
-   0.00    8.48   clock reconvergence pessimism
-   0.59    9.07   library hold time
-           9.07   data required time
+   1.09    1.09 ^ clkbuf_0_clk/OUT1 (BUFF00)
+   1.46    2.56 ^ clkbuf_1_1_0_clk/OUT1 (BUFF00)
+   1.36    3.92 ^ clkbuf_2_2_0_clk/OUT1 (BUFF00)
+   3.49    7.40 ^ clkbuf_3_5__f_clk/OUT1 (BUFF00)
+   1.75    9.15 ^ clkbuf_leaf_19_clk/OUT1 (BUFF00)
+   0.00    9.15 ^ _3225_/C (DFCL11)
+   0.50    9.65   clock uncertainty
+   0.00    9.65   clock reconvergence pessimism
+   0.68   10.33   library hold time
+          10.33   data required time
 ---------------------------------------------------------
-           9.07   data required time
-         -10.56   data arrival time
+          10.33   data required time
+         -10.55   data arrival time
 ---------------------------------------------------------
-           1.49   slack (MET)
+           0.21   slack (MET)
 
 

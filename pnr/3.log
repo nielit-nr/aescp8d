@@ -1,6 +1,7 @@
 OpenROAD 0a6d0fd469bc674417036342994520ee2e0a2727 
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
 [INFO ODB-0222] Reading LEF file: /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.tech/openlane/digital_cp8d/lef/tech_cp8d.lef
 [INFO ODB-0223]     Created 6 technology layers
 [INFO ODB-0224]     Created 1 technology vias
@@ -21,18 +22,302 @@ Components of this program may be licensed under more restrictive licenses which
 [INFO GRT-0043] No OR_DEFAULT vias defined.
 [INFO GRT-0088] Layer metal1  Track-Pitch = 3.9000  line-2-Via Pitch: 3.3000
 [INFO GRT-0088] Layer metal2  Track-Pitch = 3.9000  line-2-Via Pitch: 3.6500
-[INFO GRT-0019] Found 83 clock nets.
+[INFO GRT-0019] Found 87 clock nets.
 [INFO GRT-0001] Minimum degree: 2
-[INFO GRT-0002] Maximum degree: 11
+[INFO GRT-0002] Maximum degree: 13
 [INFO GRT-0003] Macros: 0
-[INFO GRT-0004] Blockages: 48496
+[INFO GRT-0004] Blockages: 49016
 
 [INFO GRT-0053] Routing resources analysis:
           Routing      Original      Derated      Resource
 Layer     Direction    Resources     Resources    Reduction (%)
 ---------------------------------------------------------------
-metal1     Horizontal      24000         13217          44.93%
-metal2     Vertical        24000         20548          14.38%
+metal1     Horizontal      24000         13361          44.33%
+metal2     Vertical        24000         17655          26.44%
 ---------------------------------------------------------------
 
 [INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0197] Via related to pin nodes: 3935
+[INFO GRT-0198] Via related Steiner nodes: 168
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 5998
+[INFO GRT-0112] Final usage 3D: 27790
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+metal1           13361          4465           33.42%             0 /  0 /  0
+metal2           17655          5331           30.20%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            31016          9796           31.58%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 937521 um
+[INFO GRT-0014] Routed nets: 3000
+[INFO DPL-0001] Placed 3511 filler instances.
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                1000
+Number of layers:     5
+Number of macros:     88
+Number of vias:       1
+Number of viarulegen: 1
+
+[INFO DRT-0150] Reading design.
+
+Design:                   aes128_top
+Die area:                 ( 0 0 ) ( 2390000 2390000 )
+Number of track patterns: 4
+Number of DEF vias:       0
+Number of components:     6494
+Number of terminals:      24
+Number of snets:          2
+Number of nets:           3287
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M2_M1
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 62.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete poly.
+[INFO DRT-0024]   Complete contact.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0033] poly shape region query size = 54443.
+[INFO DRT-0033] contact shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 78105.
+[INFO DRT-0033] via shape region query size = 18390.
+[INFO DRT-0033] metal2 shape region query size = 12100.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 100 pins.
+[INFO DRT-0078]   Complete 198 pins.
+[INFO DRT-0081]   Complete 62 unique inst patterns.
+[INFO DRT-0082]   Complete 1000 groups.
+[INFO DRT-0084]   Complete 1357 groups.
+#scanned instances     = 6494
+#unique  instances     = 62
+#stdCellGenAp          = 1374
+#stdCellValidPlanarAp  = 685
+#stdCellValidViaAp     = 176
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 8643
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:01, memory = 146.73 (MB), peak = 146.36 (MB)
+
+Number of guides:     12898
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 40 STEP 58500 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 40 STEP 58500 ;
+[INFO DRT-0026]   Complete 10000 origin guides.
+[INFO DRT-0028]   Complete poly.
+[INFO DRT-0028]   Complete contact.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete metal2.
+[WARNING DRT-0225] done 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0159_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0180_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0200_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0207_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0270_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0702_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0746_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/_0759_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[100] 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[103] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[119] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[122] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[126] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[127] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[5] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[63] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[66] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[78] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/ky[91] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/rnd[2] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[115] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[32] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[45] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[49] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[53] 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[68] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[70] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[75] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[84] 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[92] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/st[93] 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/u_sbox/_107_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/u_sbox/_128_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/u_sbox/_147_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] u_core/u_sbox/_179_ 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net7 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net10 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net11 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net19 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net22 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net88 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net98 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net101 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net122 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net124 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net126 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net128 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net129 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net133 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net146 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net163 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net165 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net173 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net176 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net184 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net188 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net202 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net205 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net263 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net295 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net345 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net351 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net373 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net375 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net378 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net384 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net387 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net388 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net397 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net413 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net417 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net427 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net429 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net435 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net441 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net443 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net447 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net451 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net452 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net469 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net487 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net505 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net525 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net543 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net547 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net548 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net553 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net554 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net558 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net563 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net592 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net607 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net647 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net648 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net650 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net681 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net683 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net713 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net715 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net718 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net739 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net752 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net764 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net765 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net788 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net797 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net809 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net837 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net846 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net870 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net874 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net900 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net909 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net923 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net930 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net943 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net945 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net962 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net974 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net994 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net997 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1017 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1025 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1036 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1038 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1039 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1040 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1042 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1045 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1049 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1066 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1069 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1071 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1075 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1093 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1101 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1104 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1105 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1106 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1114 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1117 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1130 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1149 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1173 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1215 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] net1223 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_0_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_2_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_6_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_12_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_26_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_28_clk 4 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_31_clk 3 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_32_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_36_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_37_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_41_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_43_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_51_clk 3 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_52_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_54_clk 3 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_58_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_65_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_66_clk 1 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_67_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_leaf_68_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_0__leaf_clk 4 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_1__leaf_clk 2 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_2__leaf_clk 6 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_3__leaf_clk 4 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_4__leaf_clk 4 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_5__leaf_clk 3 pin not visited, fall back to feedthrough mode.
+[WARNING DRT-0225] clknet_3_7__leaf_clk 9 pin not visited, fall back to feedthrough mode.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete poly (guide).
+[INFO DRT-0035]   Complete contact (guide).
+[INFO DRT-0035]   Complete metal1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete metal2 (guide).
+[INFO DRT-0036] poly guide region query size = 0.
+[INFO DRT-0036] contact guide region query size = 0.
+[INFO DRT-0036] metal1 guide region query size = 3318.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] metal2 guide region query size = 3160.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0185] Post process initialize RPin region query.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 3160 vertical wires in 1 frboxes and 3318 horizontal wires in 1 frboxes.
+[INFO DRT-0186] Done with 2280 vertical wires in 1 frboxes and 2713 horizontal wires in 1 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 164.14 (MB), peak = 174.90 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 164.14 (MB), peak = 174.90 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:16, memory = 278.05 (MB).

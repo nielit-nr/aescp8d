@@ -1,5 +1,5 @@
 # ---------------- Step 3: Routing + Fill ----------------
-set_thread_count [exec nproc]
+set_thread_count 4
 source common.tcl
 read_db  2_cts.odb
 read_sdc /home/vlsi/OpenLane/designs/prj_1/aes128.sdc
@@ -11,9 +11,10 @@ set_wire_rc -clock  -resistance 2e-5 -capacitance 1e-4
 
 # Only 2 metal layers available
 set_routing_layers -signal metal1-metal2 -clock metal1-metal2
-set_global_routing_layer_adjustment metal1-metal2 0.0
+set_global_routing_layer_adjustment metal1 0.0
+set_global_routing_layer_adjustment metal2 0.1
 
-global_route -guide_file 3_route.guide -congestion_iterations 100 -allow_congestion -verbose
+global_route -guide_file 3_route.guide -congestion_iterations 100 -verbose
 
 # Fill empty sites (well/implant continuity)
 filler_placement {FILLER1 FILLER2 FILLER3 FILLER4 FILLER5 FILLER6}

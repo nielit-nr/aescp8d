@@ -22,7 +22,7 @@
 //   start   : start an operation, mode = 0 encrypt, 1 decrypt (sampled with start)
 //   busy    : operation in progress (ld_* and start are ignored while busy)
 //   done    : set when an operation finishes, cleared by start / ld_data / ld_key
-// Latency: 1166 clock cycles per block for both directions.
+// Latency: 1166 clock cycles per block encrypt, 1186 decrypt.
 // =====================================================================================
 `include "/home/vlsi/OpenLane/designs/prj_1/rtl/aes_sbox.v"
 module aes128_core (
@@ -40,7 +40,7 @@ module aes128_core (
     // ---------------- phase encoding ----------------
     localparam [2:0] P_IDLE = 3'd0,
                      P_SUB  = 3'd1,   // 16 cycles: (Inv)SubBytes + AddRoundKey
-                     P_SR   = 3'd2,   //  1 cycle : (Inv)ShiftRows
+                     P_SR   = 3'd2,   //  1 cycle : ShiftRows (3 cycles = InvShiftRows)
                      P_MC   = 3'd3,   // 20 cycles: (Inv)MixColumns
                      P_KF   = 3'd4,   // 16 cycles: key schedule forward  K(r-1) -> K(r)
                      P_KR   = 3'd5,   // 64 cycles: key schedule backward K(r) -> K(r-1)
@@ -49,7 +49,6 @@ module aes128_core (
     reg  [2:0]   phase;
     reg  [5:0]   cnt;
     reg  [3:0]   rnd;
-    reg  [7:0]   rcon;
     reg          dec;
     reg  [127:0] st;          // state, byte i = st[8*i +: 8]
     reg  [127:0] ky;          // key,   byte i = ky[8*i +: 8]
@@ -58,8 +57,14 @@ module aes128_core (
     function [7:0] xtime(input [7:0] a);
         xtime = {a[6:0], 1'b0} ^ (a[7] ? 8'h1b : 8'h00);
     endfunction
-    function [7:0] xtime_inv(input [7:0] a);      // a / x
-        xtime_inv = a[0] ? ({1'b1, a[7:1]} ^ 8'h0d) : {1'b0, a[7:1]};
+    // round constant: in both KF (K(r-1)->K(r)) and KR (K(r)->K(r-1)) phases rc = Rcon[rnd]
+    function [7:0] rcon_of(input [3:0] r);
+        case (r)
+        4'd1: rcon_of = 8'h01;  4'd2: rcon_of = 8'h02;  4'd3:  rcon_of = 8'h04;
+        4'd4: rcon_of = 8'h08;  4'd5: rcon_of = 8'h10;  4'd6:  rcon_of = 8'h20;
+        4'd7: rcon_of = 8'h40;  4'd8: rcon_of = 8'h80;  4'd9:  rcon_of = 8'h1b;
+        default: rcon_of = 8'h36;
+        endcase
     endfunction
 
     // ---------------- byte views ----------------
@@ -74,13 +79,13 @@ module aes128_core (
 
     // ---------------- shared S-box ----------------
     wire [7:0] ktap   = (j[1:0] == 2'd3) ? k9 : k13;  // RotWord(w3) byte for key byte j (j<4)
-    wire [7:0] sb_in  = kphase ? ktap : (dec ? s0 : (s0 ^ k0));
+    wire [7:0] sb_in  = kphase ? ktap : (s0 ^ (k0 & {8{~dec}}));
     wire       sb_inv = dec && (phase == P_SUB);
     wire [7:0] sb_out;
     aes_sbox u_sbox (.x(sb_in), .inv(sb_inv), .y(sb_out));
 
     // ---------------- key schedule byte ----------------
-    wire [7:0] rc      = (phase == P_KR) ? xtime_inv(rcon) : rcon;
+    wire [7:0] rc      = rcon_of(rnd);
     wire [7:0] k_col0  = k0 ^ sb_out ^ ((j == 4'd0) ? rc : 8'h00);
     wire [7:0] k_new   = (j[3:2] == 2'd0) ? k_col0 : (k0 ^ k12);
     // backward schedule: 4 rotations, updating column 3, 2, 1, 0 in turn
@@ -88,16 +93,17 @@ module aes128_core (
     wire [7:0] k_in    = (phase == P_KF || kr_act) ? k_new : k0;
 
     // ---------------- state byte for SUB / ARK passes ----------------
-    wire [7:0] sub_byte = (phase == P_ARK) ? (s0 ^ k0) : (dec ? (sb_out ^ k0) : sb_out);
+    wire [7:0] sub_byte = (phase == P_ARK) ? (s0 ^ k0) : (sb_out ^ (k0 & {8{dec}}));
 
-    // ---------------- ShiftRows / InvShiftRows ----------------
-    wire [127:0] st_sr, st_isr;
+    // ---------------- ShiftRows ----------------
+    // InvShiftRows = ShiftRows applied 3 times (P_SR lasts 3 cycles when decrypting),
+    // so no separate InvShiftRows permutation / mux is needed.
+    wire [127:0] st_sr;
     genvar r, c;
     generate
         for (c = 0; c < 4; c = c + 1) begin : g_c
             for (r = 0; r < 4; r = r + 1) begin : g_r
                 assign st_sr [8*(r+4*c) +: 8] = st[8*(r + 4*((c + r) % 4))     +: 8];
-                assign st_isr[8*(r+4*c) +: 8] = st[8*(r + 4*((c + 4 - r) % 4)) +: 8];
             end
         end
     endgenerate
@@ -106,12 +112,12 @@ module aes128_core (
     // InvMixColumns = MixColumns o P, P: a0^=u, a2^=u, a1^=v, a3^=v,
     // u = 4*(a0^a2), v = 4*(a1^a3)
     wire [7:0] a0 = st[7:0], a1 = st[15:8], a2 = st[23:16], a3 = st[31:24];
-    wire [7:0] u  = xtime(xtime(a0 ^ a2));
-    wire [7:0] v  = xtime(xtime(a1 ^ a3));
-    wire [7:0] b0 = dec ? a0 ^ u : a0;
-    wire [7:0] b1 = dec ? a1 ^ v : a1;
-    wire [7:0] b2 = dec ? a2 ^ u : a2;
-    wire [7:0] b3 = dec ? a3 ^ v : a3;
+    wire [7:0] u  = xtime(xtime(a0 ^ a2)) & {8{dec}};
+    wire [7:0] v  = xtime(xtime(a1 ^ a3)) & {8{dec}};
+    wire [7:0] b0 = a0 ^ u;
+    wire [7:0] b1 = a1 ^ v;
+    wire [7:0] b2 = a2 ^ u;
+    wire [7:0] b3 = a3 ^ v;
     wire [7:0] t  = b0 ^ b1 ^ b2 ^ b3;
     wire [31:0] mc_col = { b3 ^ t ^ xtime(b3 ^ b0),
                            b2 ^ t ^ xtime(b2 ^ b3),
@@ -133,7 +139,6 @@ module aes128_core (
             phase <= P_IDLE;
             cnt   <= 6'd0;
             rnd   <= 4'd0;
-            rcon  <= 8'h01;
             dec   <= 1'b0;
             done  <= 1'b0;
         end else begin
@@ -145,7 +150,6 @@ module aes128_core (
                 if (start) begin
                     done  <= 1'b0;
                     dec   <= mode;
-                    rcon  <= 8'h01;
                     rnd   <= 4'd1;
                     phase <= mode ? P_KF : P_SUB;
                 end
@@ -156,7 +160,7 @@ module aes128_core (
                 else if (rnd != 4'd1)  phase <= P_MC;
                 else begin             phase <= P_IDLE; done <= 1'b1; end
             end
-            P_SR: begin
+            P_SR: if (!dec || cnt[1]) begin     // 1 cycle encrypt, 3 cycles decrypt
                 cnt <= 6'd0;
                 if (dec)               phase <= P_SUB;
                 else if (rnd != 4'd10) phase <= P_MC;
@@ -169,7 +173,6 @@ module aes128_core (
             end
             P_KF: if (last16) begin
                 cnt  <= 6'd0;
-                rcon <= xtime(rcon);
                 if (rnd == 4'd10)      phase <= P_ARK;
                 else begin
                     rnd   <= rnd + 4'd1;
@@ -182,7 +185,6 @@ module aes128_core (
             end
             P_KR: if (last_kr) begin
                 cnt  <= 6'd0;
-                rcon <= xtime_inv(rcon);
                 if (dec)               phase <= P_SR;
                 else if (rnd == 4'd1) begin phase <= P_IDLE; done <= 1'b1; end
                 else                   rnd <= rnd - 4'd1;
@@ -197,7 +199,7 @@ module aes128_core (
         case (phase)
         P_IDLE: if (ld_data && !start) st <= {din, st[127:8]};
         P_SUB, P_ARK: st <= {sub_byte, st[127:8]};
-        P_SR:   st <= dec ? st_isr : st_sr;
+        P_SR:   st <= st_sr;
         P_MC:   if (mc_now) st[31:0] <= mc_col;
                 else        st <= {s0, st[127:8]};
         default: ;
