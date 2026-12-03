@@ -1,5 +1,5 @@
 # ---------------- Step 3: Routing + Fill ----------------
-set_thread_count 4
+set_thread_count [exec nproc]   ;# one thread per CPU core
 source common.tcl
 read_db  2_cts.odb
 read_sdc /home/vlsi/OpenLane/designs/prj_1/aes128.sdc
@@ -22,9 +22,14 @@ check_placement
 
 detailed_route -output_drc 3_route_drc.rpt -droute_end_iter 64 -verbose 1
 
+# Post-route parasitics: estimate_parasitics -global_routing uses per-layer RC, which otherwise
+# comes from the tech LEF (CPERSQDIST ~100x too high -> pF loads, microsecond slews, fake WNS).
+set_layer_rc -layer metal1 -resistance 2e-5 -capacitance 1e-4
+set_layer_rc -layer metal2 -resistance 2e-5 -capacitance 1e-4
 estimate_parasitics -global_routing
 report_checks -path_delay max > 3_route_setup.rpt
 report_checks -path_delay min > 3_route_hold.rpt
+report_check_types -max_slew -max_capacitance -violators > 3_route_slew.rpt   ;# repair_design is off: review slews
 report_tns
 report_wns
 

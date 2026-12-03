@@ -20,6 +20,7 @@ for f in "$DEF" "$VNET"; do [ -f "$f" ] || { echo "ERROR: $f not found (run pnr/
 
 echo "== 1. Verilog -> CDL"
 cp "$LIB/cdl/core_iolib_cp8d.cdl" "$OUT/"
+python3 "$HERE/script/fix_cdl.py" "$OUT/core_iolib_cp8d.cdl"
 ( cd "$OUT" && python3 "$HERE/script/verilog2spice.py" \
     -spice core_iolib_cp8d.cdl -verilog "$VNET" -output $TOP.cdl \
     -pos_pwr VDD -neg_pwr VSS -delimiter )

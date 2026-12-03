@@ -1,5 +1,5 @@
-Startpoint: _3218_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: _3167_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: _3213_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3174_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
 
@@ -7,72 +7,31 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock clk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _3218_/C (DFCL11)
-   3.63    3.63 ^ _3218_/Q (DFCL11)
-   1.15    4.78 ^ fanout894/OUT1 (BUFF00)
-   1.11    5.89 ^ max_cap897/OUT1 (BUFF00)
-   1.07    6.96 ^ max_cap896/OUT1 (BUFF00)
-   1.15    8.11 ^ max_cap895/OUT1 (BUFF00)
-   0.83    8.94 v _1903_/OUT1 (NND200)
-   0.97    9.91 v fanout775/OUT1 (BUFF00)
-   1.23   11.15 v max_cap778/OUT1 (BUFF00)
-   1.38   12.53 v max_cap777/OUT1 (BUFF00)
-   0.98   13.51 v fanout765/OUT1 (BUFF00)
-   1.11   14.63 v max_cap767/OUT1 (BUFF00)
-   0.79   15.42 v fanout763/OUT1 (BUFF00)
-   1.30   16.72 v wire764/OUT1 (BUFF00)
-   1.19   17.90 v fanout761/OUT1 (BUFF00)
-   1.15   19.05 v max_cap762/OUT1 (BUFF00)
-   1.38   20.43 v fanout758/OUT1 (BUFF00)
-   1.70   22.13 ^ _1933_/OUT1 (MX2100)
-   3.45   25.58 v _1940_/OUT1 (XOR300)
-   1.44   27.02 v wire418/OUT1 (BUFF00)
-   3.61   30.64 ^ _1963_/OUT1 (XOR300)
-   1.17   31.81 v _1964_/OUT1 (MX2100)
-   1.13   32.94 v fanout277/OUT1 (BUFF00)
-   1.37   34.31 v max_cap278/OUT1 (BUFF00)
-   0.35   34.66 ^ _1997_/OUT1 (NOR201)
-   2.43   37.09 v _1998_/OUT1 (XNR200)
-   3.47   40.56 ^ _2008_/OUT1 (XOR300)
-   2.49   43.04 v _2010_/OUT1 (XNR200)
-   1.11   44.16 v fanout67/OUT1 (BUFF00)
-   1.14   45.29 v max_cap69/OUT1 (BUFF00)
-   1.34   46.63 v max_cap68/OUT1 (BUFF00)
-   1.14   47.78 ^ _2036_/OUT1 (MX2100)
-   2.60   50.38 v _2037_/OUT1 (XNR200)
-   1.09   51.47 v fanout44/OUT1 (BUFF00)
-   1.17   52.64 v max_cap46/OUT1 (BUFF00)
-   1.12   53.77 v fanout41/OUT1 (BUFF00)
-   1.12   54.89 v max_cap43/OUT1 (BUFF00)
-   1.39   56.27 v max_cap42/OUT1 (BUFF00)
-   0.53   56.80 ^ _2061_/OUT1 (NOR201)
-   1.31   58.12 v _2063_/OUT1 (XNR200)
-   1.42   59.54 v wire33/OUT1 (BUFF00)
-   3.25   62.78 v _2066_/OUT1 (XOR300)
-   1.31   64.10 v max_cap26/OUT1 (BUFF00)
-   1.26   65.36 v max_cap25/OUT1 (BUFF00)
-   3.88   69.24 v _2167_/OUT1 (XOR300)
-   2.50   71.74 ^ _2180_/OUT1 (XNR200)
-   0.79   72.52 v _2182_/OUT1 (MX2100)
-   1.33   73.85 v wire4/OUT1 (BUFF00)
-   2.18   76.04 ^ _2183_/OUT1 (XOR300)
-   0.61   76.65 v _2187_/OUT1 (OAI400)
-   0.75   77.40 ^ _2190_/OUT1 (ORND00)
-   0.82   78.22 v _2193_/OUT1 (NND300)
-   0.00   78.22 v _3167_/D (DFFL11)
-          78.22   data arrival time
+   0.00    0.00 ^ _3213_/C (DFCL11)
+   4.31    4.31 ^ _3213_/Q (DFCL11)
+   0.81    5.12 v _1618_/OUT1 (INVR00)
+   1.06    6.18 ^ _2240_/OUT1 (AOI400)
+   0.82    7.01 v _2241_/OUT1 (ORND00)
+   0.70    7.71 ^ _2242_/OUT1 (NOR400)
+  11.06   18.77 v _2246_/OUT1 (NND200)
+  65.64   84.41 ^ _2275_/OUT1 (NND200)
+ 577.86  662.27 v _2276_/OUT1 (NOR200)
+ 386.51 1048.78 ^ _2311_/OUT1 (AOI400)
+  18.05 1066.83 v _2325_/OUT1 (ORND00)
+   0.00 1066.83 v _3174_/D (DFFL11)
+        1066.83   data arrival time
 
  100.00  100.00   clock clk (rise edge)
    0.00  100.00   clock network delay (ideal)
   -0.50   99.50   clock uncertainty
    0.00   99.50   clock reconvergence pessimism
-          99.50 ^ _3167_/C (DFFL11)
-  -0.23   99.27   library setup time
-          99.27   data required time
+          99.50 ^ _3174_/C (DFFL11)
+ -10.09   89.41   library setup time
+          89.41   data required time
 ---------------------------------------------------------
-          99.27   data required time
-         -78.22   data arrival time
+          89.41   data required time
+        -1066.83   data arrival time
 ---------------------------------------------------------
-          21.06   slack (MET)
+        -977.42   slack (VIOLATED)
 
 

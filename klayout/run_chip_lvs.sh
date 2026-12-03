@@ -1,4 +1,5 @@
 #!/bin/bash
+# (absolute paths: the SCL deck resolves relative netlist paths against the GDS folder)
 # Chip-level LVS of the final GDS (top cell = silicon number) against frame3mmx3mm + aes128_top.
 #   Usage: ./run_chip_lvs.sh <final.gds>          (needs lvs_drc/aes128_top.cdl from ./run_lvs.sh)
 set -e
@@ -12,6 +13,6 @@ OUT=$HERE/lvs_chip; mkdir -p "$OUT"
 cp "$HERE/lvs_drc/core_iolib_cp8d.cdl" "$OUT/"
 python3 "$HERE/script/gen_chip_cdl.py" "$HERE/lvs_drc/aes128_top.cdl" "$FRAME_CDL" $SN "$OUT/$SN.cdl"
 ( cd "$OUT" && klayout -b -r "$DECK" -rd input="$GDS" -rd top_cell=$SN \
-    -rd schematic1=$SN.cdl -rd target_netlist1=${SN}_extracted.cir -rd report=$SN.lvsdb 2>&1 | tee lvs.log )
+    -rd schematic1="$OUT/$SN.cdl" -rd target_netlist1="$OUT/${SN}_extracted.cir" -rd report="$OUT/$SN.lvsdb" 2>&1 | tee lvs.log )
 echo; grep -iE "netlists (don't )?match|mismatch|congratulations|ERROR" "$OUT/lvs.log" | tail -5
 echo "Report: $OUT/$SN.lvsdb   (KLayout: Tools > Netlist Browser)"

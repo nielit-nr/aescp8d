@@ -11,6 +11,16 @@ read_sdc /home/vlsi/OpenLane/designs/prj_1/aes128.sdc
 # pad-to-ring power straps (pads carry a metal1 VDD bus right at the edge).
 initialize_floorplan -die_area {0 0 2390.2 2390.2} -core_area {60 60 2330.2 2330.2} -sites CORE
 
+# Keep only every second row (as in SCL's floorplan_cp8d.tcl). With 2 metals, cp8d cells use most of
+# metal1 inside and carry metal2 pin pads, so wires cannot cross cells; the empty rows become
+# 25.35 um routing channels. Must run before pdngen (rails follow the rows) and before placement.
+set _i 0
+foreach _row [[ord::get_db_block] getRows] {
+    if {$_i % 2 != 0} { odb::dbRow_destroy $_row }
+    incr _i
+}
+puts "Kept [llength [[ord::get_db_block] getRows]] of $_i rows (alternate rows removed for routing channels)"
+
 # Tracks on the 3.9 um cell grid (site 3.9, row 25.35 = 6.5 x 3.9).
 # LEF default metal1 pitch 3.7 misaligns pins -> DRT-0085 pin-access errors.
 make_tracks metal1 -x_offset 1.95 -x_pitch 3.9 -y_offset 1.95 -y_pitch 3.9
@@ -39,7 +49,8 @@ pdngen
 # plus routing blockages along the edge.  Regenerate with: python3 ../klayout/script/gen_pins.py
 source pin_placement.tcl
 
-global_placement -density 0.28 -routability_driven
+# cells now use ~54 % of the remaining rows -> target density must be above that
+global_placement -density 0.62 -routability_driven
 detailed_placement
 check_placement
 

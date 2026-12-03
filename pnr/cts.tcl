@@ -9,10 +9,13 @@ read_sdc /home/vlsi/OpenLane/designs/prj_1/aes128.sdc
 set_wire_rc -signal -resistance 2e-5 -capacitance 1e-4
 set_wire_rc -clock  -resistance 2e-5 -capacitance 1e-4
 
-# Fix max slew/cap/fanout (buffer high-fanout nets, upsize weak drivers)
+# repair_design disabled: it inserted ~1050 buffers (lib max_transition 1.5 ns on the 128-wide
+# control nets), +65 % cells and nets, and 2-metal detailed routing could not converge.
+# SCL's sample flow does not run it either. Timing at 10 MHz keeps a large margin; check slews with
+# report_check_types -max_slew after routing.
 estimate_parasitics -placement
-repair_design
-detailed_placement
+# repair_design
+# detailed_placement
 report_checks -path_delay max -format full_clock_expanded > 2_pre_cts_timing.rpt
 
 # BUFF00 as CTS buffer (CDRI0x clock drivers crash TritonCTS characterization)

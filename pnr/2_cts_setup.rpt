@@ -1,5 +1,5 @@
-Startpoint: _3218_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: _3167_ (rising edge-triggered flip-flop clocked by clk)
+Startpoint: _3216_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3017_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
 
@@ -8,83 +8,39 @@ Path Type: max
    0.00    0.00   clock clk (rise edge)
    0.00    0.00   clock source latency
    0.00    0.00 ^ clk (in)
-   1.08    1.08 ^ clkbuf_0_clk/OUT1 (BUFF00)
-   1.46    2.54 ^ clkbuf_1_0_0_clk/OUT1 (BUFF00)
-   1.56    4.09 ^ clkbuf_2_0_0_clk/OUT1 (BUFF00)
-   3.69    7.78 ^ clkbuf_3_1__f_clk/OUT1 (BUFF00)
-   1.59    9.37 ^ clkbuf_leaf_6_clk/OUT1 (BUFF00)
-   0.00    9.37 ^ _3218_/C (DFCL11)
-   3.70   13.07 ^ _3218_/Q (DFCL11)
-   1.15   14.21 ^ fanout894/OUT1 (BUFF00)
-   1.13   15.34 ^ max_cap897/OUT1 (BUFF00)
-   1.10   16.44 ^ max_cap896/OUT1 (BUFF00)
-   1.17   17.61 ^ max_cap895/OUT1 (BUFF00)
-   0.90   18.51 v _1903_/OUT1 (NND200)
-   1.02   19.52 v fanout775/OUT1 (BUFF00)
-   1.24   20.76 v max_cap778/OUT1 (BUFF00)
-   1.40   22.16 v max_cap777/OUT1 (BUFF00)
-   1.04   23.21 v fanout765/OUT1 (BUFF00)
-   1.09   24.30 v max_cap767/OUT1 (BUFF00)
-   0.78   25.08 v fanout763/OUT1 (BUFF00)
-   1.31   26.39 v wire764/OUT1 (BUFF00)
-   1.23   27.62 v fanout761/OUT1 (BUFF00)
-   1.21   28.83 v max_cap762/OUT1 (BUFF00)
-   1.40   30.23 v fanout758/OUT1 (BUFF00)
-   1.71   31.94 ^ _1933_/OUT1 (MX2100)
-   3.45   35.39 v _1940_/OUT1 (XOR300)
-   1.44   36.83 v wire418/OUT1 (BUFF00)
-   3.61   40.44 ^ _1963_/OUT1 (XOR300)
-   1.16   41.60 v _1964_/OUT1 (MX2100)
-   1.16   42.76 v fanout277/OUT1 (BUFF00)
-   1.38   44.14 v max_cap278/OUT1 (BUFF00)
-   0.35   44.50 ^ _1997_/OUT1 (NOR201)
-   2.43   46.93 v _1998_/OUT1 (XNR200)
-   3.47   50.39 ^ _2008_/OUT1 (XOR300)
-   2.50   52.89 v _2010_/OUT1 (XNR200)
-   1.15   54.04 v fanout67/OUT1 (BUFF00)
-   1.18   55.22 v max_cap69/OUT1 (BUFF00)
-   1.37   56.60 v max_cap68/OUT1 (BUFF00)
-   1.15   57.75 ^ _2036_/OUT1 (MX2100)
-   2.63   60.38 v _2037_/OUT1 (XNR200)
-   1.10   61.49 v fanout44/OUT1 (BUFF00)
-   1.19   62.68 v max_cap46/OUT1 (BUFF00)
-   1.14   63.82 v fanout41/OUT1 (BUFF00)
-   1.13   64.95 v max_cap43/OUT1 (BUFF00)
-   1.41   66.36 v max_cap42/OUT1 (BUFF00)
-   0.54   66.90 ^ _2061_/OUT1 (NOR201)
-   1.31   68.21 v _2063_/OUT1 (XNR200)
-   1.42   69.63 v wire33/OUT1 (BUFF00)
-   3.26   72.89 v _2066_/OUT1 (XOR300)
-   1.33   74.22 v max_cap26/OUT1 (BUFF00)
-   1.27   75.49 v max_cap25/OUT1 (BUFF00)
-   3.88   79.37 v _2167_/OUT1 (XOR300)
-   2.50   81.88 ^ _2180_/OUT1 (XNR200)
-   0.79   82.66 v _2182_/OUT1 (MX2100)
-   1.33   83.99 v wire4/OUT1 (BUFF00)
-   2.18   86.17 ^ _2183_/OUT1 (XOR300)
-   0.61   86.78 v _2187_/OUT1 (OAI400)
-   0.75   87.53 ^ _2190_/OUT1 (ORND00)
-   0.82   88.35 v _2193_/OUT1 (NND300)
-   0.00   88.35 v _3167_/D (DFFL11)
-          88.35   data arrival time
+   1.09    1.09 ^ clkbuf_0_clk/OUT1 (BUFF00)
+   1.47    2.56 ^ clkbuf_1_0_0_clk/OUT1 (BUFF00)
+   1.44    4.00 ^ clkbuf_2_1_0_clk/OUT1 (BUFF00)
+   3.46    7.46 ^ clkbuf_3_3__f_clk/OUT1 (BUFF00)
+   1.72    9.18 ^ clkbuf_leaf_8_clk/OUT1 (BUFF00)
+   0.00    9.18 ^ _3216_/C (DFCL11)
+   4.31   13.49 ^ _3216_/Q (DFCL11)
+   1.85   15.33 v _1623_/OUT1 (INVR00)
+   1.53   16.86 ^ _1643_/OUT1 (NND200)
+  22.27   39.13 v _2267_/OUT1 (NOR200)
+  82.81  121.93 ^ _2276_/OUT1 (NOR201)
+  19.67  141.61 ^ _2737_/OUT1 (MX2100)
+   1.64  143.24 v _2738_/OUT1 (INVR00)
+   0.00  143.24 v _3017_/D (DFFL11)
+         143.24   data arrival time
 
  100.00  100.00   clock clk (rise edge)
    0.00  100.00   clock source latency
    0.00  100.00 ^ clk (in)
-   1.08  101.08 ^ clkbuf_0_clk/OUT1 (BUFF00)
-   1.46  102.54 ^ clkbuf_1_1_0_clk/OUT1 (BUFF00)
-   1.27  103.81 ^ clkbuf_2_3_0_clk/OUT1 (BUFF00)
-   3.24  107.05 ^ clkbuf_3_7__f_clk/OUT1 (BUFF00)
-   1.81  108.86 ^ clkbuf_leaf_34_clk/OUT1 (BUFF00)
-   0.00  108.86 ^ _3167_/C (DFFL11)
-  -0.50  108.36   clock uncertainty
-   0.00  108.36   clock reconvergence pessimism
-  -0.11  108.24   library setup time
-         108.24   data required time
+   1.09  101.09 ^ clkbuf_0_clk/OUT1 (BUFF00)
+   1.47  102.56 ^ clkbuf_1_0_0_clk/OUT1 (BUFF00)
+   1.44  104.00 ^ clkbuf_2_1_0_clk/OUT1 (BUFF00)
+   3.22  107.22 ^ clkbuf_3_2__f_clk/OUT1 (BUFF00)
+   1.71  108.93 ^ clkbuf_leaf_17_clk/OUT1 (BUFF00)
+   0.00  108.93 ^ _3017_/C (DFFL11)
+  -0.50  108.43   clock uncertainty
+   0.00  108.43   clock reconvergence pessimism
+  -0.37  108.06   library setup time
+         108.06   data required time
 ---------------------------------------------------------
-         108.24   data required time
-         -88.35   data arrival time
+         108.06   data required time
+        -143.24   data arrival time
 ---------------------------------------------------------
-          19.89   slack (MET)
+         -35.19   slack (VIOLATED)
 
 

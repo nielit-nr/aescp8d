@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Make SCL core_iolib_cp8d.cdl readable by the KLayout SPICE reader (working copy only):
+the pad resistor models RNW/RPP/RPN/RDIFFN/RDIFFP use parameter expressions (W='W' L='L',
+'1000*(L/W)') that KLayout cannot parse. They are replaced by plain 2-terminal resistor subckts.
+Standard cells are untouched; the core contains no pad cells."""
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+s, n = re.subn(r"(?im)^(\.SUBCKT\s+\w+\s+N1\s+N2)\s+W='W'\s+L='L'[ \t]*\n[^\n]*\n(\.ENDS[^\n]*)",
+               lambda m: "%s\nR1 N1 N2 1000\n%s" % (m.group(1), m.group(2)), s)
+open(p, 'w').write(s); print('fixed %d parameterised resistor subckts in %s' % (n, p))

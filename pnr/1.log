@@ -14,140 +14,143 @@ Components of this program may be licensed under more restrictive licenses which
 [INFO ODB-0222] Reading LEF file: /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
 [INFO ODB-0225]     Created 1 library cells
 [INFO ODB-0226] Finished LEF file:  /home/vlsi/my_dtech/Open_Source_SCL_0.8micron_PDK_digital/open_source_scl_cp8d/open_pdks/scl_cp8d/libs.ref/digital_cp8d/lef/corner_cp8d.lef
-[WARNING IFP-0028] Core area lower left (30.000, 30.000) snapped to (31.200, 50.700).
-[INFO IFP-0001] Added 91 rows of 597 site CORE with height 1.
+[WARNING IFP-0028] Core area lower left (60.000, 60.000) snapped to (62.400, 76.050).
+[INFO IFP-0001] Added 88 rows of 581 site CORE with height 1.
+Kept 44 of 88 rows (alternate rows removed for routing channels)
 [INFO PDN-0001] Inserting grid: core_grid
+[INFO PPL-0070] Pin dout[0] placed at (115um, 4um).
+[INFO PPL-0070] Pin din[0] placed at (565um, 4um).
+[INFO PPL-0070] Pin dout[1] placed at (815um, 4um).
+[INFO PPL-0070] Pin din[1] placed at (1265um, 4um).
+[INFO PPL-0070] Pin dout[2] placed at (1515um, 4um).
+[INFO PPL-0070] Pin din[2] placed at (1965um, 4um).
+[INFO PPL-0070] Pin dout[3] placed at (2215um, 4um).
+[INFO PPL-0070] Pin din[3] placed at (2386um, 215um).
+[INFO PPL-0070] Pin busy placed at (2386um, 465um).
+[INFO PPL-0070] Pin start placed at (2386um, 1265um).
+[INFO PPL-0070] Pin done placed at (2386um, 1931um).
+[INFO PPL-0070] Pin din[4] placed at (2386um, 2181um).
+[INFO PPL-0070] Pin dout[4] placed at (2215um, 2386um).
+[INFO PPL-0070] Pin din[5] placed at (1965um, 2386um).
+[INFO PPL-0070] Pin dout[5] placed at (1515um, 2386um).
+[INFO PPL-0070] Pin din[6] placed at (1265um, 2386um).
+[INFO PPL-0070] Pin dout[6] placed at (815um, 2386um).
+[INFO PPL-0070] Pin din[7] placed at (565um, 2386um).
+[INFO PPL-0070] Pin dout[7] placed at (115um, 2386um).
+[INFO PPL-0070] Pin ld_key placed at (4um, 2181um).
+[INFO PPL-0070] Pin mode placed at (4um, 1931um).
+[INFO PPL-0070] Pin clk placed at (4um, 1265um).
+[INFO PPL-0070] Pin rst_n placed at (4um, 465um).
+[INFO PPL-0070] Pin ld_data placed at (4um, 215um).
 [INFO GPL-0002] DBU: 1000
 [INFO GPL-0003] SiteSize: 3900 25350
-[INFO GPL-0004] CoreAreaLxLy: 31200 50700
-[INFO GPL-0005] CoreAreaUxUy: 2359500 2357550
-[INFO GPL-0006] NumInstances: 1639
-[INFO GPL-0007] NumPlaceInstances: 1639
+[INFO GPL-0004] CoreAreaLxLy: 62400 76050
+[INFO GPL-0005] CoreAreaUxUy: 2328300 2281500
+[INFO GPL-0006] NumInstances: 1659
+[INFO GPL-0007] NumPlaceInstances: 1616
 [INFO GPL-0008] NumFixedInstances: 0
-[INFO GPL-0009] NumDummyInstances: 0
-[INFO GPL-0010] NumNets: 1943
-[INFO GPL-0011] NumPins: 5826
+[INFO GPL-0009] NumDummyInstances: 43
+[INFO GPL-0010] NumNets: 1912
+[INFO GPL-0011] NumPins: 5714
 [INFO GPL-0012] DieAreaLxLy: 0 0
-[INFO GPL-0013] DieAreaUxUy: 2390000 2390000
-[INFO GPL-0014] CoreAreaLxLy: 31200 50700
-[INFO GPL-0015] CoreAreaUxUy: 2359500 2357550
-[INFO GPL-0016] CoreArea: 5371038855000
-[INFO GPL-0017] NonPlaceInstsArea: 0
-[INFO GPL-0018] PlaceInstsArea: 1399137480000
-[INFO GPL-0019] Util(%): 26.05
-[INFO GPL-0020] StdInstsArea: 1399137480000
+[INFO GPL-0013] DieAreaUxUy: 2390200 2390200
+[INFO GPL-0014] CoreAreaLxLy: 62400 76050
+[INFO GPL-0015] CoreAreaUxUy: 2328300 2281500
+[INFO GPL-0016] CoreArea: 4997329155000
+[INFO GPL-0017] NonPlaceInstsArea: 2469944295000
+[INFO GPL-0018] PlaceInstsArea: 1372938255000
+[INFO GPL-0019] Util(%): 54.32
+[INFO GPL-0020] StdInstsArea: 1372938255000
 [INFO GPL-0021] MacroInstsArea: 0
-[INFO GPL-0031] FillerInit: NumGCells: 4550
-[INFO GPL-0032] FillerInit: NumGNets: 1943
-[INFO GPL-0033] FillerInit: NumGPins: 5826
-[INFO GPL-0023] TargetDensity: 0.70
-[INFO GPL-0024] AveragePlaceInstArea: 853653129
-[INFO GPL-0025] IdealBinArea: 1219504512
-[INFO GPL-0026] IdealBinCnt: 4404
-[INFO GPL-0027] TotalBinArea: 5371038855000
-[INFO GPL-0028] BinCnt: 64 64
-[INFO GPL-0029] BinSize: 36380 36045
-[INFO GPL-0030] NumBins: 4096
-[NesterovSolve] Iter: 1 overflow: 0.994713 HPWL: 39434281
-[NesterovSolve] Iter: 10 overflow: 0.992989 HPWL: 35415284
-[NesterovSolve] Iter: 20 overflow: 0.9922 HPWL: 35330077
-[NesterovSolve] Iter: 30 overflow: 0.992089 HPWL: 35323177
-[NesterovSolve] Iter: 40 overflow: 0.992089 HPWL: 35342274
-[NesterovSolve] Iter: 50 overflow: 0.992089 HPWL: 35348565
-[NesterovSolve] Iter: 60 overflow: 0.992089 HPWL: 35351441
-[NesterovSolve] Iter: 70 overflow: 0.992089 HPWL: 35359034
-[NesterovSolve] Iter: 80 overflow: 0.992089 HPWL: 35379848
-[NesterovSolve] Iter: 90 overflow: 0.992081 HPWL: 35433090
-[NesterovSolve] Iter: 100 overflow: 0.99203 HPWL: 35542302
-[NesterovSolve] Iter: 110 overflow: 0.991773 HPWL: 35765288
-[NesterovSolve] Iter: 120 overflow: 0.990056 HPWL: 36282558
-[NesterovSolve] Iter: 130 overflow: 0.988944 HPWL: 37503259
-[NesterovSolve] Iter: 140 overflow: 0.985684 HPWL: 39620828
-[NesterovSolve] Iter: 150 overflow: 0.974274 HPWL: 43066620
-[NesterovSolve] Iter: 160 overflow: 0.960697 HPWL: 49488686
-[NesterovSolve] Iter: 170 overflow: 0.934932 HPWL: 58047995
-[NesterovSolve] Iter: 180 overflow: 0.912962 HPWL: 64011847
-[NesterovSolve] Iter: 190 overflow: 0.897214 HPWL: 68495966
-[NesterovSolve] Iter: 200 overflow: 0.864465 HPWL: 76614849
-[NesterovSolve] Iter: 210 overflow: 0.824308 HPWL: 86215386
-[NesterovSolve] Iter: 220 overflow: 0.798514 HPWL: 93285131
-[NesterovSolve] Iter: 230 overflow: 0.761421 HPWL: 103454543
-[NesterovSolve] Iter: 240 overflow: 0.71233 HPWL: 113177225
-[NesterovSolve] Iter: 250 overflow: 0.681596 HPWL: 120091783
-[NesterovSolve] Iter: 260 overflow: 0.632661 HPWL: 130379418
-[NesterovSolve] Iter: 270 overflow: 0.583285 HPWL: 139125365
-[NesterovSolve] Iter: 280 overflow: 0.53465 HPWL: 147123942
-[NesterovSolve] Iter: 290 overflow: 0.494175 HPWL: 154326893
-[NesterovSolve] Iter: 300 overflow: 0.447816 HPWL: 160277888
-[NesterovSolve] Iter: 310 overflow: 0.407968 HPWL: 164491194
-[NesterovSolve] Iter: 320 overflow: 0.37065 HPWL: 169261337
-[NesterovSolve] Iter: 330 overflow: 0.334309 HPWL: 172200512
-[NesterovSolve] Iter: 340 overflow: 0.305499 HPWL: 174169090
-[NesterovSolve] Iter: 350 overflow: 0.271668 HPWL: 175945433
-[NesterovSolve] Iter: 360 overflow: 0.245011 HPWL: 178030139
-[NesterovSolve] Iter: 370 overflow: 0.215104 HPWL: 179499177
-[NesterovSolve] Iter: 380 overflow: 0.185417 HPWL: 180571819
-[NesterovSolve] Iter: 390 overflow: 0.160175 HPWL: 181752395
-[NesterovSolve] Iter: 400 overflow: 0.135015 HPWL: 182639012
-[NesterovSolve] Iter: 410 overflow: 0.118669 HPWL: 183762771
-[NesterovSolve] Iter: 420 overflow: 0.102679 HPWL: 184616588
-[NesterovSolve] Finished with Overflow: 0.098754
-[INFO PPL-0048] Restrict pins [ld_data ld_key clk rst_n dout[0]] to region 0.0u-2390.0u at the left edge.
-[INFO PPL-0048] Restrict pins [din[1] din[2] din[3] din[4] din[5] din[6] din[7]] to region 0.0u-2390.0u at the top edge.
-[INFO PPL-0048] Restrict pins [dout[1] dout[2] dout[3] dout[4] dout[5] dout[6] dout[7]] to region 0.0u-2390.0u at the bottom edge.
-[INFO PPL-0048] Restrict pins [din[0] done busy start mode] to region 0.0u-2390.0u at the right edge.
-Found 0 macro blocks.
-Using 2 tracks default min distance between IO pins.
-[INFO PPL-0010] Tentative 0 to set up sections.
-[INFO PPL-0001] Number of slots          1228
-[INFO PPL-0002] Number of I/O            24
-[INFO PPL-0003] Number of I/O w/sink     24
-[INFO PPL-0004] Number of I/O w/o sink   0
-[INFO PPL-0005] Slots per section        200
-[INFO PPL-0006] Slots increase factor    0.01
-[INFO PPL-0008] Successfully assigned pins to sections.
-[INFO PPL-0012] I/O nets HPWL: 35841.71 um.
-[INFO GPL-0002] DBU: 1000
-[INFO GPL-0003] SiteSize: 3900 25350
-[INFO GPL-0004] CoreAreaLxLy: 31200 50700
-[INFO GPL-0005] CoreAreaUxUy: 2359500 2357550
-[INFO GPL-0006] NumInstances: 1639
-[INFO GPL-0007] NumPlaceInstances: 1639
-[INFO GPL-0008] NumFixedInstances: 0
-[INFO GPL-0009] NumDummyInstances: 0
-[INFO GPL-0010] NumNets: 1943
-[INFO GPL-0011] NumPins: 5850
-[INFO GPL-0012] DieAreaLxLy: 0 0
-[INFO GPL-0013] DieAreaUxUy: 2390000 2390000
-[INFO GPL-0014] CoreAreaLxLy: 31200 50700
-[INFO GPL-0015] CoreAreaUxUy: 2359500 2357550
-[INFO GPL-0016] CoreArea: 5371038855000
-[INFO GPL-0017] NonPlaceInstsArea: 0
-[INFO GPL-0018] PlaceInstsArea: 1399137480000
-[INFO GPL-0019] Util(%): 26.05
-[INFO GPL-0020] StdInstsArea: 1399137480000
-[INFO GPL-0021] MacroInstsArea: 0
-[InitialPlace]  Iter: 1 CG residual: 0.00013296 HPWL: 342179183
-[InitialPlace]  Iter: 2 CG residual: 0.00024506 HPWL: 185897152
-[InitialPlace]  Iter: 3 CG residual: 0.00016888 HPWL: 186846590
-[InitialPlace]  Iter: 4 CG residual: 0.00009957 HPWL: 187103313
-[InitialPlace]  Iter: 5 CG residual: 0.00002749 HPWL: 187190827
-[InitialPlace]  Iter: 6 CG residual: 0.00005481 HPWL: 187501538
-[InitialPlace]  Iter: 7 CG residual: 0.00003218 HPWL: 187683574
-[InitialPlace]  Iter: 8 CG residual: 0.00004792 HPWL: 187873160
-[InitialPlace]  Iter: 9 CG residual: 0.00004051 HPWL: 187948042
-[InitialPlace]  Iter: 10 CG residual: 0.00004836 HPWL: 188093951
-[InitialPlace]  Iter: 11 CG residual: 0.00004448 HPWL: 188101760
-[InitialPlace]  Iter: 12 CG residual: 0.00004732 HPWL: 188179303
-[InitialPlace]  Iter: 13 CG residual: 0.00005642 HPWL: 188178671
-[InitialPlace]  Iter: 14 CG residual: 0.00004976 HPWL: 188257867
-[InitialPlace]  Iter: 15 CG residual: 0.00003967 HPWL: 188253854
-[InitialPlace]  Iter: 16 CG residual: 0.00005100 HPWL: 188304840
-[InitialPlace]  Iter: 17 CG residual: 0.00003591 HPWL: 188296941
-[InitialPlace]  Iter: 18 CG residual: 0.00003430 HPWL: 188366600
-[InitialPlace]  Iter: 19 CG residual: 0.00002024 HPWL: 188353928
-[InitialPlace]  Iter: 20 CG residual: 0.00001903 HPWL: 188425666
-[ERROR GPL-0302] Use a higher -density or re-floorplan with a larger core area.
-Given target density: 0.25
-Suggested target density: 0.27
-Error: floorplan.tcl, 47 GPL-0302
+[InitialPlace]  Iter: 1 CG residual: 0.00196620 HPWL: 200215550
+[InitialPlace]  Iter: 2 CG residual: 0.00053835 HPWL: 192497880
+[InitialPlace]  Iter: 3 CG residual: 0.00046020 HPWL: 194324051
+[InitialPlace]  Iter: 4 CG residual: 0.00008550 HPWL: 195195674
+[InitialPlace]  Iter: 5 CG residual: 0.00004674 HPWL: 195755875
+[InitialPlace]  Iter: 6 CG residual: 0.00004226 HPWL: 196063863
+[InitialPlace]  Iter: 7 CG residual: 0.00001248 HPWL: 196332888
+[InitialPlace]  Iter: 8 CG residual: 0.00001688 HPWL: 196459655
+[InitialPlace]  Iter: 9 CG residual: 0.00000281 HPWL: 196619184
+[INFO GPL-0031] FillerInit: NumGCells: 1856
+[INFO GPL-0032] FillerInit: NumGNets: 1912
+[INFO GPL-0033] FillerInit: NumGPins: 5714
+[INFO GPL-0023] TargetDensity: 0.62
+[INFO GPL-0024] AveragePlaceInstArea: 849590504
+[INFO GPL-0025] IdealBinArea: 1370307328
+[INFO GPL-0026] IdealBinCnt: 3646
+[INFO GPL-0027] TotalBinArea: 4997329155000
+[INFO GPL-0028] BinCnt: 32 32
+[INFO GPL-0029] BinSize: 70810 68921
+[INFO GPL-0030] NumBins: 1024
+[NesterovSolve] Iter: 1 overflow: 0.980075 HPWL: 80116431
+[NesterovSolve] Iter: 10 overflow: 0.934407 HPWL: 118342916
+[NesterovSolve] Iter: 20 overflow: 0.929587 HPWL: 119873861
+[NesterovSolve] Iter: 30 overflow: 0.927602 HPWL: 119770103
+[NesterovSolve] Iter: 40 overflow: 0.927669 HPWL: 119434256
+[NesterovSolve] Iter: 50 overflow: 0.9283 HPWL: 119179733
+[NesterovSolve] Iter: 60 overflow: 0.928338 HPWL: 119091492
+[NesterovSolve] Iter: 70 overflow: 0.92796 HPWL: 119155656
+[NesterovSolve] Iter: 80 overflow: 0.927631 HPWL: 119256011
+[NesterovSolve] Iter: 90 overflow: 0.926973 HPWL: 119334695
+[NesterovSolve] Iter: 100 overflow: 0.926876 HPWL: 119456055
+[NesterovSolve] Iter: 110 overflow: 0.926589 HPWL: 119669849
+[NesterovSolve] Iter: 120 overflow: 0.92589 HPWL: 120072672
+[NesterovSolve] Iter: 130 overflow: 0.924557 HPWL: 120851537
+[NesterovSolve] Iter: 140 overflow: 0.922128 HPWL: 122206378
+[NesterovSolve] Iter: 150 overflow: 0.91638 HPWL: 124614832
+[NesterovSolve] Iter: 160 overflow: 0.905098 HPWL: 128414194
+[NesterovSolve] Iter: 170 overflow: 0.889854 HPWL: 133546844
+[NesterovSolve] Iter: 180 overflow: 0.86978 HPWL: 139841085
+[NesterovSolve] Iter: 190 overflow: 0.847143 HPWL: 146774538
+[NesterovSolve] Iter: 200 overflow: 0.81697 HPWL: 154737188
+[NesterovSolve] Iter: 210 overflow: 0.786052 HPWL: 163582153
+[NesterovSolve] Iter: 220 overflow: 0.752036 HPWL: 173738124
+[NesterovSolve] Iter: 230 overflow: 0.703826 HPWL: 181881674
+[NesterovSolve] Iter: 240 overflow: 0.66773 HPWL: 190683658
+[NesterovSolve] Iter: 250 overflow: 0.62141 HPWL: 202445963
+[NesterovSolve] Snapshot saved at iter = 255
+[NesterovSolve] Iter: 260 overflow: 0.578959 HPWL: 213123214
+[NesterovSolve] Iter: 270 overflow: 0.537269 HPWL: 222897922
+[NesterovSolve] Iter: 280 overflow: 0.49195 HPWL: 233347129
+[NesterovSolve] Iter: 290 overflow: 0.450444 HPWL: 241777994
+[NesterovSolve] Iter: 300 overflow: 0.409939 HPWL: 249205266
+[NesterovSolve] Iter: 310 overflow: 0.375001 HPWL: 255433628
+[NesterovSolve] Iter: 320 overflow: 0.338348 HPWL: 259736199
+[NesterovSolve] Iter: 330 overflow: 0.310905 HPWL: 262443166
+[NesterovSolve] Iter: 340 overflow: 0.279637 HPWL: 265307489
+[NesterovSolve] Iter: 350 overflow: 0.249816 HPWL: 267484571
+[NesterovSolve] Iter: 360 overflow: 0.216649 HPWL: 269290751
+[INFO GPL-0075] Routability numCall: 1 inflationIterCnt: 1 bloatIterCnt: 0
+[INFO GPL-0036] TileLxLy: 0 0
+[INFO GPL-0037] TileSize: 58500 58500
+[INFO GPL-0038] TileCnt: 40 40
+[INFO GPL-0039] numRoutingLayers: 2
+[INFO GPL-0040] NumTiles: 1600
+[INFO GPL-0063] TotalRouteOverflowH2: 1.1333338022232056
+[INFO GPL-0064] TotalRouteOverflowV2: 0.3999999761581421
+[INFO GPL-0065] OverflowTileCnt2: 12
+[INFO GPL-0066] 0.5%RC: 1.1238095590046473
+[INFO GPL-0067] 1.0%RC: 1.0809524144445146
+[INFO GPL-0068] 2.0%RC: 1.041975326008267
+[INFO GPL-0069] 5.0%RC: 0.9930348342923976
+[INFO GPL-0070] 0.5rcK: 1.0
+[INFO GPL-0071] 1.0rcK: 1.0
+[INFO GPL-0072] 2.0rcK: 0.0
+[INFO GPL-0073] 5.0rcK: 0.0
+[INFO GPL-0074] FinalRC: 1.102381
+[NesterovSolve] Iter: 370 overflow: 0.186917 HPWL: 271405186
+[NesterovSolve] Iter: 380 overflow: 0.158313 HPWL: 272593489
+[NesterovSolve] Iter: 390 overflow: 0.13295 HPWL: 274386340
+[NesterovSolve] Iter: 400 overflow: 0.11482 HPWL: 275976160
+[NesterovSolve] Iter: 410 overflow: 0.0991903 HPWL: 277476776
+[NesterovSolve] Finished with Overflow: 0.099190
+[WARNING DPL-0038] No 1-site fill cells detected.  To remove 1-site gaps use the -disallow_one_site_gaps flag.
+Placement Analysis
+---------------------------------
+total displacement      54708.8 u
+average displacement       33.9 u
+max displacement          113.4 u
+original HPWL          277418.4 u
+legalized HPWL         328505.0 u
+delta HPWL                   18 %
+
